@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ujian Online</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #peringatan { color: red; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Ujian Coding 20 Soal</h1>
+    <div id="peringatan">PERINGATAN: Anda dilarang keluar dari aplikasi!</div>
+    
+    <div id="soal-container">
+        <p>1. Apa itu variabel dalam pemrograman?</p>
+    </div>
+
+    <script>
+        let pelanggaran = 0;
+
+        // Mendeteksi jika pengguna pindah tab atau meminimalkan browser
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                pelanggaran++;
+                alert("Peringatan ke-" + pelanggaran + "! Jangan keluar dari halaman ujian.");
+                document.getElementById("peringatan").style.display = "block";
+            }
+        });
+
+        // Mendeteksi jika jendela kehilangan fokus (misal: buka jendela mengambang)
+        window.addEventListener("blur", () => {
+            console.log("Jendela kehilangan fokus");
+            // Bisa ditambahkan logika penalti di sini
+        });
+
+        // Meminta mode Fullscreen saat halaman diklik
+        document.body.addEventListener("click", () => {
+            document.documentElement.requestFullscreen().catch(e => {
+                console.log("Fullscreen gagal: " + e.message);
+            });
+        });
+    </script>
+</body>
+</html>
